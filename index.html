@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Business Associate Agreement (BAA) — YouSquared</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #FF8370;
+    --accent-dark: #E36752;
+    --text: #2D2A26;
+    --text-2: #6B6560;
+    --text-3: #9A948C;
+    --bg: #FFFFFF;
+    --bg-warm: #F5F2EF;
+    --border: #E8E3DC;
+    --max: 1200px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  a { color: var(--text); text-decoration: none; }
+  a:hover { color: var(--accent); }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px;
+    gap: 24px;
+  }
+  .logo {
+    font-weight: 700; font-size: 20px; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo-mark {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(135deg, #2D2A26 0%, #4A4541 100%);
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: 13px; font-weight: 700;
+    position: relative;
+  }
+  .logo-mark::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,131,112,0.5), transparent 60%);
+    border-radius: 8px;
+  }
+  .nav ul {
+    display: flex; gap: 28px; list-style: none; margin: 0; padding: 0;
+    font-size: 14px; font-weight: 500;
+  }
+  .nav ul a { color: var(--text-2); }
+  .nav ul a:hover { color: var(--text); }
+  .cta {
+    font-size: 14px; font-weight: 600;
+    background: var(--text); color: #fff;
+    padding: 10px 18px; border-radius: 999px;
+    transition: transform .15s ease;
+  }
+  .cta:hover { color: #fff; transform: translateY(-1px); }
+  @media (max-width: 880px) {
+    .nav ul { display: none; }
+  }
+
+  /* Hero */
+  .hero {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 72px 32px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent-dark); font-weight: 600;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(36px, 5.5vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+    color: var(--text);
+  }
+  h1 em { font-style: italic; color: var(--accent-dark); }
+  .lede {
+    font-size: 18px; line-height: 1.55;
+    color: var(--text-2);
+    max-width: 680px;
+    margin: 0;
+  }
+  .meta {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    margin-top: 28px;
+    font-size: 13px; color: var(--text-3);
+  }
+  .meta span strong { color: var(--text); font-weight: 600; }
+
+  /* Layout */
+  .shell {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 56px 32px 96px;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 64px;
+  }
+  @media (max-width: 880px) {
+    .shell { grid-template-columns: 1fr; gap: 32px; padding: 32px 20px 64px; }
+    .hero { padding: 40px 20px 32px; }
+  }
+
+  /* TOC */
+  nav.toc {
+    position: sticky; top: 100px;
+    align-self: start;
+    font-size: 13px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+  nav.toc h4 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--text-3); font-weight: 600;
+    margin: 0 0 12px;
+  }
+  nav.toc ol {
+    list-style: none; padding: 0; margin: 0;
+    counter-reset: toc;
+  }
+  nav.toc li {
+    counter-increment: toc;
+    padding: 6px 0 6px 28px;
+    position: relative;
+    line-height: 1.4;
+  }
+  nav.toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    position: absolute; left: 0; top: 6px;
+    font-size: 11px; color: var(--text-3); font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  nav.toc a { color: var(--text-2); }
+  nav.toc a:hover { color: var(--accent-dark); }
+  @media (max-width: 880px) { nav.toc { display: none; } }
+
+  /* Article */
+  article {
+    max-width: 720px;
+    font-size: 16px;
+  }
+  article section { margin-bottom: 48px; scroll-margin-top: 100px; }
+  article h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px; font-weight: 600; letter-spacing: -0.01em;
+    margin: 0 0 16px;
+    color: var(--text);
+    display: flex; align-items: baseline; gap: 14px;
+  }
+  article h2 .num {
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+  }
+  article h3 {
+    font-size: 15px; font-weight: 600;
+    color: var(--text); margin: 24px 0 8px;
+  }
+  article p { margin: 0 0 14px; color: var(--text); }
+  article p + p { margin-top: 0; }
+  article strong { font-weight: 600; }
+  article ul, article ol {
+    margin: 0 0 14px; padding-left: 22px;
+  }
+  article li { margin-bottom: 8px; }
+  article .defn {
+    display: block;
+    border-left: 2px solid var(--bg-warm);
+    padding: 0 0 0 16px;
+    margin: 4px 0;
+  }
+  article .defn dt {
+    font-weight: 600; display: inline;
+  }
+  article .defn dd {
+    margin: 0; display: inline;
+    color: var(--text-2);
+  }
+
+  /* Intro card */
+  .preamble {
+    background: var(--bg-warm);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 0 0 48px;
+    font-size: 15px;
+    color: var(--text-2);
+  }
+  .preamble p { margin: 0 0 10px; color: var(--text-2); }
+  .preamble p:last-child { margin: 0; }
+  .preamble strong { color: var(--text); }
+
+  /* Signature block */
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 16px;
+  }
+  @media (max-width: 600px) { .sig-grid { grid-template-columns: 1fr; } }
+  .sig-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 14px;
+  }
+  .sig-card h4 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--text-3); font-weight: 600;
+    margin: 0 0 14px;
+  }
+  .sig-row {
+    display: flex; justify-content: space-between;
+    border-bottom: 1px dashed var(--border);
+    padding: 10px 0; color: var(--text-2);
+  }
+  .sig-row:last-child { border-bottom: none; }
+  .sig-row span:first-child {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-3); font-weight: 500;
+  }
+
+  /* Footer */
+  footer.site {
+    border-top: 1px solid var(--border);
+    background: var(--bg-warm);
+    padding: 56px 32px 32px;
+  }
+  .foot {
+    max-width: var(--max); margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  @media (max-width: 880px) {
+    .foot { grid-template-columns: 1fr 1fr; }
+  }
+  .foot h5 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--text-3); font-weight: 600;
+    margin: 0 0 14px;
+  }
+  .foot ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .foot li { margin-bottom: 8px; }
+  .foot a { color: var(--text-2); }
+  .foot a:hover { color: var(--accent-dark); }
+  .foot-brand { font-size: 14px; color: var(--text-2); max-width: 280px; }
+  .foot-brand .logo { margin-bottom: 12px; font-size: 18px; }
+
+  .legal {
+    max-width: var(--max); margin: 48px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-size: 12px; color: var(--text-3);
+  }
+  .legal ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+  .legal a { color: var(--text-3); }
+  .legal a:hover { color: var(--text); }
+  .badges { display: flex; gap: 12px; }
+  .badge {
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px;
+    color: var(--text-2); background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="/">
+      <span class="logo-mark">Y²</span>
+      <span>YouSquared</span>
+    </a>
+    <ul>
+      <li><a href="#">Industries</a></li>
+      <li><a href="#">Health</a></li>
+      <li><a href="#">Security &amp; Compliance</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <a class="cta" href="#">Download for iOS</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">HIPAA · Legal</div>
+  <h1>Business Associate <em>Agreement</em></h1>
+  <p class="lede">
+    The standard BAA that Strange Attractor Technologies Inc. (operating as YouSquared)
+    enters into with Covered Entities when providing AI-assisted phone and SMS communications
+    to their patients. This page reflects the template we offer; executed agreements may contain
+    customer-specific schedules.
+  </p>
+  <div class="meta">
+    <span><strong>Business Associate:</strong> Strange Attractor Technologies Inc. (“SAT”, aka YouSquared)</span>
+    <span><strong>Last updated:</strong> April 16, 2026</span>
+    <span><strong>Governing law:</strong> State of New York</span>
+  </div>
+</section>
+
+<div class="shell">
+  <nav class="toc" aria-label="Table of contents">
+    <h4>Contents</h4>
+    <ol>
+      <li><a href="#definitions">Definitions</a></li>
+      <li><a href="#permitted-uses">Permitted Uses &amp; Disclosures</a></li>
+      <li><a href="#safeguards">Safeguards</a></li>
+      <li><a href="#breach">Breach Notification</a></li>
+      <li><a href="#return">Return or Destruction of PHI</a></li>
+      <li><a href="#ce-obligations">Covered Entity Obligations</a></li>
+      <li><a href="#outbound">Outbound Communication Standards</a></li>
+      <li><a href="#liability">Limitation of Liability &amp; Indemnification</a></li>
+      <li><a href="#term">Term &amp; Termination</a></li>
+      <li><a href="#general">General</a></li>
+      <li><a href="#signatures">Signatures</a></li>
+    </ol>
+  </nav>
+
+  <article>
+
+    <div class="preamble">
+      <p>
+        This Business Associate Agreement (“<strong>BAA</strong>”) is entered into between a healthcare provider
+        (the “<strong>Covered Entity</strong>” or “<strong>Customer</strong>”) and <strong>Strange Attractor Technologies Inc.</strong>,
+        operating as YouSquared (“<strong>SAT</strong>”).
+      </p>
+      <p>
+        It supplements the Terms and Conditions governing Customer's use of the YouSquared
+        service (the “<strong>Service</strong>”) — outbound text messages (SMS) and AI-assisted phone calls to the
+        Customer's patients, performed by SAT on behalf of the Customer's affiliated healthcare practitioners
+        for healthcare operations purposes.
+      </p>
+    </div>
+
+    <section id="definitions">
+      <h2><span class="num">01</span>Definitions</h2>
+      <p>
+        <span class="defn"><dt>“PHI”</dt> <dd>means Protected Health Information as defined in 45 CFR §160.103.</dd></span>
+        <span class="defn"><dt>“Breach,” “Covered Entity,” “Business Associate,” and “Security Incident”</dt>
+          <dd>have the meanings set forth in HIPAA.</dd></span>
+        <span class="defn"><dt>“HIPAA”</dt>
+          <dd>means the Health Insurance Portability and Accountability Act of 1996 and its implementing regulations.</dd></span>
+        <span class="defn"><dt>“TCPA”</dt>
+          <dd>means the Telephone Consumer Protection Act, 47 U.S.C. §227.</dd></span>
+        <span class="defn"><dt>“Service”</dt>
+          <dd>means outbound SMS and AI-assisted phone calls to Customer's patients, performed by SAT on behalf of
+          Customer's affiliated healthcare practitioners for healthcare operations purposes.</dd></span>
+      </p>
+    </section>
+
+    <section id="permitted-uses">
+      <h2><span class="num">02</span>Permitted Uses and Disclosures</h2>
+      <p>
+        SAT may use and disclose PHI solely to perform the Service on Customer's behalf.
+        SAT shall not use or disclose PHI in any manner not permitted by this BAA or HIPAA.
+      </p>
+    </section>
+
+    <section id="safeguards">
+      <h2><span class="num">03</span>Safeguards</h2>
+      <p>
+        SAT shall implement administrative, physical, and technical safeguards reasonably
+        designed to protect PHI. SAT shall ensure that any subcontractors with access to PHI
+        agree to equivalent protections.
+      </p>
+    </section>
+
+    <section id="breach">
+      <h2><span class="num">04</span>Breach Notification</h2>
+      <p>
+        SAT shall notify Customer without unreasonable delay, and in no event later than
+        <strong>thirty (30) days</strong>, after discovering a Breach of unsecured PHI. Notification
+        shall include the information required under 45 CFR §164.410(c) to the extent known.
+      </p>
+    </section>
+
+    <section id="return">
+      <h2><span class="num">05</span>Return or Destruction of PHI</h2>
+      <p>
+        Upon termination of this BAA or the Service, SAT shall return or destroy PHI in its
+        possession, except as required by law. Obligations under this BAA survive termination
+        to the extent necessary to wind down PHI handling.
+      </p>
+    </section>
+
+    <section id="ce-obligations">
+      <h2><span class="num">06</span>Covered Entity Obligations</h2>
+      <p>Customer represents, warrants, and covenants that:</p>
+      <h3>(a) Patient consent</h3>
+      <p>
+        Customer has obtained, or will obtain prior to any outbound communication, all consents
+        and authorizations required under HIPAA and TCPA for SAT to contact Customer's patients
+        via SMS and phone calls on Customer's behalf.
+      </p>
+      <h3>(b) Practitioner authorization</h3>
+      <p>
+        Customer has obtained, or will obtain, written authorization from each affiliated primary
+        care physician or other healthcare practitioner whose name or identity appears in any
+        outbound communication sent by SAT.
+      </p>
+      <h3>(c) Data accuracy</h3>
+      <p>
+        Customer is solely responsible for the accuracy and completeness of all patient data
+        provided to SAT, including names, phone numbers, and clinical indicators.
+      </p>
+      <h3>(d) Do-not-contact list</h3>
+      <p>
+        Customer shall maintain and promptly communicate to SAT a list of patients who have opted
+        out of outbound communications. SAT shall honor such list upon receipt.
+      </p>
+      <h3>(e) Lawful requests</h3>
+      <p>
+        Customer shall not request SAT to use or disclose PHI in any manner that would violate
+        HIPAA or TCPA, and is solely responsible for obtaining any required patient consents
+        or authorizations.
+      </p>
+    </section>
+
+    <section id="outbound">
+      <h2><span class="num">07</span>Outbound Communication Standards</h2>
+      <p>All outbound communications performed under this BAA shall:</p>
+      <ul>
+        <li>
+          Be drafted and delivered as communications from Customer's affiliated practitioners
+          (e.g., “Dr. [Name]'s office at [Customer]”), limited to healthcare operations purposes;
+        </li>
+        <li>
+          Not constitute marketing or pharmaceutical promotions — any such use requires a
+          separate HIPAA-compliant authorization;
+        </li>
+        <li>
+          Include opt-out mechanisms as required by TCPA (e.g., “Reply STOP to unsubscribe” for
+          SMS, verbal opt-out option for calls);
+        </li>
+        <li>
+          Comply with all applicable federal and state regulations governing automated telephone
+          communications and text messages.
+        </li>
+      </ul>
+    </section>
+
+    <section id="liability">
+      <h2><span class="num">08</span>Limitation of Liability and Indemnification</h2>
+      <p>
+        SAT's total liability under this BAA shall not exceed the fees paid by Customer to SAT
+        in the twelve (12) months preceding the claim. SAT shall not be liable for any indirect,
+        incidental, or consequential damages.
+      </p>
+      <p>
+        Customer shall indemnify and hold SAT harmless from any claims, losses, or penalties
+        arising from (i) Customer's violations of HIPAA or TCPA, (ii) inaccurate or incomplete
+        patient data provided by Customer, or (iii) Customer's failure to obtain required
+        consents or practitioner authorizations.
+      </p>
+    </section>
+
+    <section id="term">
+      <h2><span class="num">09</span>Term and Termination</h2>
+      <p>
+        This BAA is effective as of the Effective Date and continues until the Service
+        arrangement between the parties terminates. Either party may terminate this BAA upon
+        thirty (30) days' written notice of a material breach that remains uncured.
+      </p>
+    </section>
+
+    <section id="general">
+      <h2><span class="num">10</span>General</h2>
+      <p>
+        This BAA shall be governed by the laws of the <strong>State of New York</strong>. Any
+        ambiguity shall be resolved in favor of a meaning that permits compliance with HIPAA.
+        This BAA constitutes the entire agreement between the parties regarding PHI and
+        supersedes any prior agreements on this subject.
+      </p>
+    </section>
+
+    <section id="signatures">
+      <h2><span class="num">11</span>Signatures</h2>
+      <p>IN WITNESS WHEREOF, the parties have executed this BAA as of the dates below.</p>
+      <div class="sig-grid">
+        <div class="sig-card">
+          <h4>Covered Entity (Customer)</h4>
+          <div class="sig-row"><span>Signature</span><span>​</span></div>
+          <div class="sig-row"><span>Name</span><span>​</span></div>
+          <div class="sig-row"><span>Title</span><span>​</span></div>
+          <div class="sig-row"><span>Date</span><span>​</span></div>
+        </div>
+        <div class="sig-card">
+          <h4>Business Associate</h4>
+          <div class="sig-row"><span>Entity</span><span>Strange Attractor Technologies Inc.</span></div>
+          <div class="sig-row"><span>Signature</span><span>​</span></div>
+          <div class="sig-row"><span>Name</span><span>​</span></div>
+          <div class="sig-row"><span>Title</span><span>CEO</span></div>
+          <div class="sig-row"><span>Date</span><span>​</span></div>
+        </div>
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<footer class="site">
+  <div class="foot">
+    <div class="foot-brand">
+      <div class="logo"><span class="logo-mark">Y²</span><span>YouSquared</span></div>
+      <p>AI secretary that screens, qualifies, schedules, and follows up — so your patients and clients always reach a real conversation.</p>
+    </div>
+    <div>
+      <h5>Use Cases</h5>
+      <ul>
+        <li><a href="#">Call Screening</a></li>
+        <li><a href="#">FAQ Calls</a></li>
+        <li><a href="#">Lead Qualification</a></li>
+        <li><a href="#">Scheduling</a></li>
+        <li><a href="#">Status Inquiry</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Industries</h5>
+      <ul>
+        <li><a href="#">Healthcare</a></li>
+        <li><a href="#">Legal</a></li>
+        <li><a href="#">Real Estate</a></li>
+        <li><a href="#">Construction</a></li>
+        <li><a href="#">Financial</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Resources</h5>
+      <ul>
+        <li><a href="#">Customer Stories</a></li>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Developers &amp; API</a></li>
+        <li><a href="#">Partners</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Mission</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="legal">
+    <div>© 2026 YouSquared by Strange Attractor Technologies. All rights reserved.</div>
+    <div class="badges">
+      <span class="badge">HIPAA</span>
+      <span class="badge">GDPR</span>
+      <span class="badge">SOC 2</span>
+    </div>
+    <ul>
+      <li><a href="#">Accessibility</a></li>
+      <li><a href="#">Usage Policy</a></li>
+      <li><a href="/terms-and-conditions">Terms</a></li>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="/baa" style="color:var(--accent-dark);font-weight:600">BAA</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
